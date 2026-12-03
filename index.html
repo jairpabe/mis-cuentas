@@ -170,7 +170,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <div class="ct">Respaldo en Google Sheets</div>
     <div class="ok" style="margin-bottom:12px"><span class="dot" id="sd"></span><span id="st">Comprobando…</span></div>
     <label class="fg"><span>URL de la aplicación web (Apps Script)</span><input id="gurl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
-    <label class="fg"><span>Clave</span><input id="gkey" type="password" autocomplete="off" placeholder="La clave que pusiste en el script"></label>
+    <label class="fg" hidden><span>Clave</span><input id="gkey" type="password" autocomplete="off" placeholder="La clave que pusiste en el script"></label>
     <div class="r2"><button class="btn bb" id="gcon">Conectar y respaldar</button><button class="btn bd" id="gtraer">Traer de Sheets</button></div>
     <p class="note">Con la conexión activa, cada cambio se copia a tu hoja a los pocos segundos, y al abrir la app en otro celular o computador trae lo último. La hoja también guarda 7 copias diarias.</p>
     <div id="gcop"></div>
@@ -242,7 +242,7 @@ async function subir(){
   catch(e){gOk=false;gEstado='No se pudo subir: '+(e.message||'sin conexión')+'. Se reintentará con el próximo cambio.'}
   gBusy=false;syncUI();
 }
-async function leerG(accion){const u=G.url+(G.url.includes('?')?'&':'?')+'clave='+encodeURIComponent(G.clave)+(accion?'&accion='+accion:'');const r=await fetch(u);const j=await r.json();if(!j.ok)throw new Error(j.error||'Error');return j}
+async function leerG(accion){const u=G.url+(G.clave||accion?(G.url.includes('?')?'&':'?'):'')+[G.clave?'clave='+encodeURIComponent(G.clave):'',accion?'accion='+accion:''].filter(Boolean).join('&');const r=await fetch(u);const j=await r.json();if(!j.ok)throw new Error(j.error||'Error');return j}
 async function alAbrir(){
   if(!G.url)return;gEstado='Revisando Google Sheets…';syncUI();
   try{const j=await leerG();gOk=true;gEstado='';const rem=j.estado;
@@ -365,7 +365,6 @@ renderAll();syncUI();
 $('gurl').value=G.url;$('gkey').value=G.clave;
 $('gcon').onclick=async()=>{const u=$('gurl').value.trim(),k=$('gkey').value.trim();
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){toast('Pega la URL que termina en /exec');$('gurl').focus();return}
-  if(!k){toast('Escribe la clave');$('gkey').focus();return}
   G={url:u,clave:k};try{localStorage.setItem(LKEY+'_g',JSON.stringify(G))}catch(e){}
   gEstado='Conectando…';syncUI();
   try{const j=await leerG();gOk=true;gEstado='';const rem=j.estado;

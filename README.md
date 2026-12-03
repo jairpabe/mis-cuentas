@@ -20,10 +20,10 @@ Los datos **no** se guardan en este repositorio: viven en tu navegador y en tu h
 
 1. Crea una hoja de cálculo en Google Sheets.
 2. Ve a **Extensiones → Apps Script**, borra lo que haya y pega el contenido de [`Code.gs`](Code.gs).
-3. Cambia `CAMBIA_ESTA_CLAVE` por una clave tuya.
+3. (Opcional) Pon una clave en `CLAVE`. Si la dejas vacía, la URL secreta del script es la que protege tus datos: no la compartas ni la subas a GitHub.
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Quién tiene acceso: *Cualquier usuario*. Autoriza los permisos.
 5. Copia la URL que termina en `/exec`.
-6. En la app, abre **Respaldo**, pega la URL y la clave, y toca **Conectar y respaldar**.
+6. En la app, abre **Respaldo**, pega la URL y toca **Conectar y respaldar**.
 
 La hoja tendrá estas pestañas:
 

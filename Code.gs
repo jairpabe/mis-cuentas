@@ -1,16 +1,16 @@
 /**
  * MIS CUENTAS · Respaldo en Google Sheets
  * Pega este código en Extensiones > Apps Script de tu hoja de cálculo,
- * cambia CLAVE por una clave tuya y publícalo como "Aplicación web"
+ * (opcional) pon una CLAVE y publícalo como "Aplicación web"
  * (Ejecutar como: yo · Quién tiene acceso: cualquier usuario).
  */
-const CLAVE = 'CAMBIA_ESTA_CLAVE';
+const CLAVE = '';             // vacía = sin clave (la URL secreta protege los datos)
 const TROZO = 45000;          // Sheets admite ~50.000 caracteres por celda
 const COPIAS = 7;             // copias diarias que se conservan
 
 function doGet(e) {
   const p = e.parameter || {};
-  if (p.clave !== CLAVE) return salida({ ok: false, error: 'Clave incorrecta' });
+  if (CLAVE && p.clave !== CLAVE) return salida({ ok: false, error: 'Clave incorrecta' });
   if (p.accion === 'copias') {
     const h = hoja('Copias'), n = h.getLastRow();
     const filas = n > 1 ? h.getRange(2, 1, n - 1, h.getLastColumn()).getValues() : [];
@@ -26,7 +26,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const body = JSON.parse(e.postData.contents);
-    if (body.clave !== CLAVE) return salida({ ok: false, error: 'Clave incorrecta' });
+    if (CLAVE && body.clave !== CLAVE) return salida({ ok: false, error: 'Clave incorrecta' });
     const estado = body.estado;
     if (!estado || typeof estado.data !== 'object') return salida({ ok: false, error: 'Datos inválidos' });
     const json = JSON.stringify(estado);
